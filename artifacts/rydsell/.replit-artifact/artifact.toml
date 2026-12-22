@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "RydSell"
+description = "Mobile-first AI car-selling assistant that turns voice notes and private vehicle photos into personalized PDF selling playbooks, marketplace listings, and upgradeable selling kits."
+version = "1.0.0"
+id = "artifacts/rydsell"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20706
+
+[services.development]
+run = "pnpm --filter @workspace/rydsell run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/rydsell", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/rydsell/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20706"
+BASE_PATH = "/"
